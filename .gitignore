@@ -1,0 +1,6 @@
+.claude
+.vscode
+checkpoints/*
+logs/*
+docs/
+error.md

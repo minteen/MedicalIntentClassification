@@ -1,0 +1,32 @@
+# 模型配置
+model:
+  model_name_or_path: "medicalai/ClinicalBERT"
+  num_labels: 11
+  dropout: 0.1
+  max_seq_length: 128
+
+# 数据配置
+data:
+  data_dir: "data/KUAKE-QIC"
+  train_file: "KUAKE-QIC_train.json"
+  val_file: "KUAKE-QIC_dev.json"
+  test_file: "KUAKE-QIC_test.json"
+  batch_size: 32
+  num_workers: 4
+
+# 训练配置
+training:
+  max_epochs: 10
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_clip_val: 1.0
+  precision: 32
+  accelerator: "auto"
+  devices: "auto"
+
+# 路径配置
+paths:
+  logs_dir: "logs"
+  checkpoints_dir: "checkpoints"
+  experiment_name: "medical_intent_classification"
